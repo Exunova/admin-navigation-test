@@ -3,23 +3,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PhoneWave Admin Test</title>
+    <title>PhoneWave Script Test</title>
 </head>
 <body>
-    <h1>ADMIN NAVIGATION TEST</h1>
-    <p>Welcome, Lab Member!</p>
-
-    <hr>
-
-    <h2>Document loaded</h2>
-
-    <img
-        src="https://webhook.site/2307f77b-badb-46f5-80af-e2cc36db2a62?probe=image-resource"
-        alt="Resource test"
-    >
+    <h1>ADMIN SCRIPT TEST</h1>
 
     <script>
-        console.log("ADMIN_PAGE_LOADED");
+        document.title = "ADMIN_SCRIPT_EXECUTED";
+
+        fetch(
+            "https://webhook.site/2307f77b-badb-46f5-80af-e2cc36db2a62?probe=script-executed"
+        ).catch(() => {});
     </script>
 </body>
 </html>
